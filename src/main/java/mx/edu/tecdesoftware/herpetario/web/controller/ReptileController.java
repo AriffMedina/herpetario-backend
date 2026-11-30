@@ -62,7 +62,7 @@ public class ReptileController {
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true,
                     content = @Content(examples = @ExampleObject(name = "Example reptile", value = EXAMPLE))))
     @ApiResponse(responseCode = "201", description = "Reptile created")
-    @ApiResponse(responseCode = "400", description = "Missing name or speciesId")
+    @ApiResponse(responseCode = "400", description = "Missing name, or speciesId does not exist")
     public ResponseEntity<Reptile> save(@RequestBody Reptile reptile) {
         if (!isValid(reptile)) return ResponseEntity.badRequest().build();
         return new ResponseEntity<>(reptileService.save(reptile), HttpStatus.CREATED);
@@ -78,6 +78,14 @@ public class ReptileController {
         return reptileService.update(reptileId, reptile).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
+    @PostMapping("/{id}/feed")
+    @Operation(summary = "Record that a reptile ate today", description = "Sets lastFeeding to today's date")
+    @ApiResponse(responseCode = "200", description = "Feeding recorded")
+    @ApiResponse(responseCode = "404", description = "Reptile not found")
+    public ResponseEntity<Reptile> feed(@PathVariable("id") int reptileId) {
+        return reptileService.feed(reptileId).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    }
+
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete a reptile")
     @ApiResponse(responseCode = "200", description = "Reptile deleted")
@@ -86,8 +94,10 @@ public class ReptileController {
         return reptileService.delete(reptileId) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
     }
 
-    // Name and species are the only fields the app cannot work without
+    // Name and an existing species are the only fields the app cannot work without.
+    // Checking the species here turns a foreign-key 500 into a clear 400.
     private boolean isValid(Reptile reptile) {
-        return reptile.getName() != null && !reptile.getName().isBlank() && reptile.getSpeciesId() != null;
+        return reptile.getName() != null && !reptile.getName().isBlank()
+                && reptile.getSpeciesId() != null && reptileService.speciesExists(reptile.getSpeciesId());
     }
 }
