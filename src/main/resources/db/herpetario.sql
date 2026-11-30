@@ -47,3 +47,17 @@ INSERT INTO reptiles (nombre, id_especie, sexo, fecha_nacimiento, peso_gramos, u
     ('Fuego',    5, 'M', '2023-08-05', 450,  '2026-11-19', NULL),
     ('Yoda',     6, 'M', '2024-05-25', 140,  '2026-11-23', NULL),
     ('Jade',     6, 'F', '2025-02-14', 95,   '2026-11-22', 'Revisar hidratación');
+
+-- Photos (Supabase Storage, bucket reptiles/seed). Credits: Mobile-Bear-Login docs/photo-credits.md
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/mango.jpg' WHERE nombre = 'Mango';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/tofu.jpg' WHERE nombre = 'Tofu';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/nala.jpg' WHERE nombre = 'Nala';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/kaa.jpg' WHERE nombre = 'Kaa';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/rex.jpg' WHERE nombre = 'Rex';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/sol.jpg' WHERE nombre = 'Sol';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/pistache.jpg' WHERE nombre = 'Pistache';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/kiwi.jpg' WHERE nombre = 'Kiwi';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/canela.jpg' WHERE nombre = 'Canela';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/fuego.jpg' WHERE nombre = 'Fuego';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/yoda.jpg' WHERE nombre = 'Yoda';
+UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/jade.jpg' WHERE nombre = 'Jade';
