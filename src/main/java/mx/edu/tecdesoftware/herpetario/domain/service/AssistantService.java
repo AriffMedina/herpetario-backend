@@ -33,7 +33,7 @@ public class AssistantService {
     @Value("${gemini.api-key:}")
     private String apiKey;
 
-    @Value("${gemini.model:gemini-2.5-flash}")
+    @Value("${gemini.model:gemini-flash-lite-latest}")
     private String model;
 
     private final RestClient gemini = RestClient.create("https://generativelanguage.googleapis.com");
