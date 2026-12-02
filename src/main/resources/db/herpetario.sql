@@ -27,26 +27,26 @@ CREATE TABLE IF NOT EXISTS reptiles (
 );
 
 INSERT INTO especies (nombre_comun, nombre_cientifico, frecuencia_alimentacion_dias, temp_min, temp_max, humedad_min, humedad_max, dieta) VALUES
-    ('Gecko leopardo',      'Eublepharis macularius', 2,  24, 32, 30, 40, 'Insectívoro'),
-    ('Pitón bola',          'Python regius',          10, 24, 32, 50, 60, 'Carnívoro'),
-    ('Dragón barbudo',      'Pogona vitticeps',       1,  24, 40, 30, 40, 'Omnívoro'),
-    ('Gecko crestado',      'Correlophus ciliatus',   2,  22, 27, 60, 80, 'Omnívoro'),
-    ('Serpiente del maíz',  'Pantherophis guttatus',  7,  24, 30, 40, 50, 'Carnívoro'),
-    ('Camaleón velado',     'Chamaeleo calyptratus',  1,  24, 35, 50, 70, 'Insectívoro');
+    ('Leopard gecko',      'Eublepharis macularius', 2,  24, 32, 30, 40, 'Insectivore'),
+    ('Ball python',          'Python regius',          10, 24, 32, 50, 60, 'Carnivore'),
+    ('Bearded dragon',      'Pogona vitticeps',       1,  24, 40, 30, 40, 'Omnivore'),
+    ('Crested gecko',      'Correlophus ciliatus',   2,  22, 27, 60, 80, 'Omnivore'),
+    ('Corn snake',  'Pantherophis guttatus',  7,  24, 30, 40, 50, 'Carnivore'),
+    ('Veiled chameleon',     'Chamaeleo calyptratus',  1,  24, 35, 50, 70, 'Insectivore');
 
 INSERT INTO reptiles (nombre, id_especie, sexo, fecha_nacimiento, peso_gramos, ultima_alimentacion, notas) VALUES
-    ('Mango',    1, 'F', '2024-03-15', 55,   '2026-11-21', 'Muda reciente'),
+    ('Mango',    1, 'F', '2024-03-15', 55,   '2026-11-21', 'Recently shed'),
     ('Tofu',     1, 'M', '2023-07-02', 68,   '2026-11-22', NULL),
-    ('Nala',     2, 'F', '2021-05-10', 1450, '2026-11-14', 'Come ratón descongelado'),
+    ('Nala',     2, 'F', '2021-05-10', 1450, '2026-11-14', 'Eats thawed mice'),
     ('Kaa',      2, 'M', '2022-09-01', 980,  '2026-11-10', NULL),
-    ('Rex',      3, 'M', '2023-02-20', 420,  '2026-11-22', 'Le gusta la calabaza'),
+    ('Rex',      3, 'M', '2023-02-20', 420,  '2026-11-22', 'Likes pumpkin'),
     ('Sol',      3, 'F', '2024-06-11', 310,  '2026-11-23', NULL),
     ('Pistache', 4, 'M', '2024-01-08', 38,   '2026-11-20', NULL),
-    ('Kiwi',     4, 'F', '2025-04-17', 22,   '2026-11-22', 'Juvenil'),
+    ('Kiwi',     4, 'F', '2025-04-17', 22,   '2026-11-22', 'Juvenile'),
     ('Canela',   5, 'F', '2022-11-30', 520,  '2026-11-16', NULL),
     ('Fuego',    5, 'M', '2023-08-05', 450,  '2026-11-19', NULL),
     ('Yoda',     6, 'M', '2024-05-25', 140,  '2026-11-23', NULL),
-    ('Jade',     6, 'F', '2025-02-14', 95,   '2026-11-22', 'Revisar hidratación');
+    ('Jade',     6, 'F', '2025-02-14', 95,   '2026-11-22', 'Check hydration');
 
 -- Photos (Supabase Storage, bucket reptiles/seed). Credits: Mobile-Bear-Login docs/photo-credits.md
 UPDATE reptiles SET image_url = 'https://ljfebzoxunnpivemwnte.supabase.co/storage/v1/object/public/reptiles/seed/mango.jpg' WHERE nombre = 'Mango';
