@@ -3,3 +3,6 @@ server.port=8090
 spring.datasource.username=YOUR_DB_USER
 spring.datasource.password=YOUR_DB_PASSWORD
 spring.datasource.url=jdbc:postgresql://localhost:5432/YOUR_DB_NAME
+
+# Gemini API key for the assistant (https://aistudio.google.com/apikey)
+gemini.api-key=YOUR_GEMINI_API_KEY
